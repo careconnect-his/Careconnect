@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareConnect | Health Information System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="auth-screen" id="authScreen">
+  <div class="auth-art">
+    <a class="brand auth-brand" href="#"><span class="brand-mark">✚</span><span>Care<span>Connect</span><small>HEALTH INFORMATION SYSTEM</small></span></a>
+    <div class="auth-message"><span class="eyebrow">YOUR HEALTH, CONNECTED</span><h1 data-auth="heroTitle">স্বাস্থ্যসেবার সহজ ডিজিটাল ঠিকানা</h1><p data-auth="heroText">চিকিৎসক, অ্যাপয়েন্টমেন্ট ও স্বাস্থ্যতথ্য—সবকিছু এক জায়গায় পরিচালনা করুন।</p><div class="auth-points"><span>✓ <span data-auth="point1">সহজ অ্যাপয়েন্টমেন্ট</span></span><span>✓ <span data-auth="point2">স্বাস্থ্যতথ্য ব্যবস্থাপনা</span></span><span>✓ <span data-auth="point3">বাংলা ও English</span></span></div></div>
+    <div class="auth-art-foot">© 2026 CareConnect · Academic Prototype</div>
+  </div>
+  <div class="auth-panel">
+    <div class="auth-panel-top"><span class="demo-pill">ACADEMIC DEMO</span><button class="language-btn" onclick="toggleLanguage()">文 <span id="authLangLabel">English</span></button></div>
+    <div class="auth-box">
+      <div class="auth-tabs"><button id="loginTab" class="auth-tab active" onclick="setAuthMode('login')" data-auth="loginTab">লগইন</button><button id="registerTab" class="auth-tab" onclick="setAuthMode('register')" data-auth="registerTab">নতুন অ্যাকাউন্ট</button></div>
+      <div id="loginView"><span class="eyebrow" data-auth="welcome">WELCOME BACK</span><h2 data-auth="loginTitle">আপনার অ্যাকাউন্টে প্রবেশ করুন</h2><p class="auth-muted" data-auth="loginDesc">আপনার ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন।</p>
+        <form id="loginForm"><label data-auth="emailLabel">ইমেইল ঠিকানা</label><input id="loginEmail" type="email" required placeholder="name@example.com"><label data-auth="passwordLabel">পাসওয়ার্ড</label><input id="loginPassword" type="password" required minlength="6" placeholder="কমপক্ষে ৬ অক্ষর"><div class="auth-error" id="loginError"></div><button class="btn primary auth-submit" type="submit" data-auth="loginButton">লগইন করুন</button></form>
+        <div class="auth-divider"><span data-auth="orDemo">অথবা ডেমো অ্যাক্সেস</span></div>
+        <div class="demo-logins"><button onclick="demoLogin('patient')"><span>♙</span><b data-auth="demoPatient">রোগী হিসেবে প্রবেশ</b></button><button onclick="demoLogin('doctor')"><span>⚕</span><b data-auth="demoDoctor">চিকিৎসক হিসেবে প্রবেশ</b></button><button onclick="demoLogin('admin')"><span>▦</span><b data-auth="demoAdmin">অ্যাডমিন হিসেবে প্রবেশ</b></button></div>
+      </div>
+      <div id="registerView" hidden><span class="eyebrow" data-auth="getStarted">GET STARTED</span><h2 data-auth="registerTitle">নতুন অ্যাকাউন্ট তৈরি করুন</h2><p class="auth-muted" data-auth="registerDesc">আপনার প্রয়োজন অনুযায়ী অ্যাকাউন্টের ধরন নির্বাচন করুন।</p>
+        <form id="registerForm"><label data-auth="fullName">পূর্ণ নাম</label><input id="regName" required maxlength="70" placeholder="আপনার নাম"><label data-auth="emailLabel">ইমেইল ঠিকানা</label><input id="regEmail" type="email" required placeholder="name@example.com"><label data-auth="passwordLabel">পাসওয়ার্ড</label><input id="regPassword" type="password" required minlength="6" placeholder="কমপক্ষে ৬ অক্ষর"><label data-auth="accountType">অ্যাকাউন্টের ধরন</label><select id="regRole"><option value="patient">Patient / রোগী</option><option value="doctor">Doctor / চিকিৎসক</option></select><div class="auth-error" id="registerError"></div><button class="btn primary auth-submit" type="submit" data-auth="registerButton">অ্যাকাউন্ট তৈরি করুন</button></form>
+        <p class="doctor-approval" data-auth="doctorNote">চিকিৎসক অ্যাকাউন্টগুলো বাস্তব ব্যবহারের আগে অ্যাডমিন দ্বারা যাচাই করা প্রয়োজন।</p>
+      </div>
+      <div class="auth-disclaimer">🔒 <span data-auth="authWarning">এটি শিক্ষামূলক ডেমো। বাস্তব পাসওয়ার্ড বা রোগীর তথ্য ব্যবহার করবেন না।</span></div>
+    </div>
+    <div class="auth-bottom" data-auth="authFooter">CareConnect · Health Information System</div>
+  </div>
+</div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" onclick="showPage('overview');return false"><span class="brand-mark">✚</span><span>Care<span>Connect</span><small>HEALTH INFORMATION SYSTEM</small></span></a>
+    <div class="role-switch"><label data-i18n="demoRole">ডেমো ব্যবহারকারী</label><select id="roleSelect" onchange="switchRole(this.value)"><option value="patient">Patient / রোগী</option><option value="doctor">Doctor / চিকিৎসক</option><option value="admin">Admin / অ্যাডমিন</option></select></div>
+    <div class="nav-label" data-i18n="workspace">WORKSPACE</div>
+    <nav id="mainNav">
+      <button class="nav-item active" data-page="overview" onclick="showPage('overview')"><span>▦</span><b data-i18n="overview">ওভারভিউ</b></button>
+      <button class="nav-item" data-page="appointments" onclick="showPage('appointments')"><span>▣</span><b data-i18n="appointments">অ্যাপয়েন্টমেন্ট</b><i id="appointmentBadge">2</i></button>
+      <button class="nav-item" data-page="doctors" onclick="showPage('doctors')"><span>⚕</span><b data-i18n="doctors">চিকিৎসক</b></button>
+      <button class="nav-item" data-page="records" onclick="showPage('records')"><span>▤</span><b data-i18n="records">মেডিকেল রেকর্ড</b></button>
+      <button class="nav-item" data-page="prescriptions" onclick="showPage('prescriptions')"><span>♧</span><b data-i18n="prescriptions">প্রেসক্রিপশন</b></button>
+      <button class="nav-item" data-page="patients" onclick="showPage('patients')"><span>♙</span><b data-i18n="patients">রোগী ব্যবস্থাপনা</b></button>
+    </nav>
+    <div class="sidebar-bottom"><div class="privacy-note"><span>🔒</span><div><b data-i18n="privacyTitle">ডেমো প্রাইভেসি</b><small data-i18n="privacyText">এটি শিক্ষামূলক নমুনা। বাস্তব রোগীর তথ্য দেবেন না।</small></div></div><button class="nav-item" onclick="openModal('helpModal')"><span>ⓘ</span><b data-i18n="help">সহায়তা ও তথ্য</b></button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button><div class="crumb"><span data-i18n="portal">পোর্টাল</span><b id="pageTitle">ওভারভিউ</b></div><div class="top-actions"><button class="language-btn" onclick="toggleLanguage()">文 <span id="langLabel">English</span></button><button class="icon-btn" title="Notifications" onclick="toast(currentLang==='bn'?'নতুন কোনো নোটিফিকেশন নেই':'No new notifications')">♧<em></em></button><div class="user-chip"><div class="avatar" id="userAvatar">র</div><div><b id="userName">রাফি আহমেদ</b><small id="userRole">রোগী</small></div></div><button class="logout-btn" onclick="logout()" data-auth="logout">লগআউট</button></div></header>
+    <section class="content">
+      <div class="welcome-row"><div><div class="eyebrow" data-i18n="welcomeBack">আবারও স্বাগতম</div><h1 id="welcomeTitle">শুভ সকাল, রাফি 👋</h1><p data-i18n="welcomeSub">আপনার স্বাস্থ্যসেবার তথ্য এক জায়গায় পরিচালনা করুন।</p></div><button class="btn primary" onclick="openAppointmentModal()">＋ <span data-i18n="bookAppointment">অ্যাপয়েন্টমেন্ট নিন</span></button></div>
+      <div id="pageContent"></div>
+      <footer><span>© 2026 CareConnect</span><span data-i18n="footerText">শিক্ষামূলক Health Information System প্রোটোটাইপ</span><span class="demo-pill">ACADEMIC DEMO</span></footer>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="appointmentModal"><div class="modal"><div class="modal-head"><div><span class="eyebrow" data-i18n="newRequest">NEW REQUEST</span><h2 data-i18n="bookAppointment">অ্যাপয়েন্টমেন্ট নিন</h2></div><button class="close" onclick="closeModal('appointmentModal')">×</button></div>
+<form id="appointmentForm"><label data-i18n="patientName">রোগীর নাম</label><input id="formPatient" required placeholder="আপনার নাম"><label data-i18n="chooseDoctor">চিকিৎসক নির্বাচন করুন</label><select id="formDoctor"></select><div class="form-grid"><div><label data-i18n="date">তারিখ</label><input id="formDate" type="date" required></div><div><label data-i18n="time">সময়</label><select id="formTime"><option>10:00 AM</option><option>11:30 AM</option><option>02:00 PM</option><option>04:30 PM</option></select></div></div><label data-i18n="reason">সাক্ষাতের কারণ</label><textarea id="formReason" rows="3" placeholder="সংক্ষেপে লিখুন"></textarea><div class="modal-actions"><button class="btn secondary" type="button" onclick="closeModal('appointmentModal')" data-i18n="cancel">বাতিল</button><button class="btn primary" type="submit" data-i18n="submitRequest">অনুরোধ জমা দিন</button></div></form></div></div>
+<div class="modal-backdrop" id="prescriptionModal"><div class="modal"><div class="modal-head"><div><span class="eyebrow">DOCTOR WORKSPACE</span><h2 data-i18n="createPrescription">প্রেসক্রিপশন তৈরি</h2></div><button class="close" onclick="closeModal('prescriptionModal')">×</button></div><form id="prescriptionForm"><label data-i18n="patientName">রোগীর নাম</label><input id="rxPatient" required><label data-i18n="diagnosis">রোগ নির্ণয়</label><input id="rxDiagnosis" required><label data-i18n="medicines">ওষুধ ও নির্দেশনা</label><textarea id="rxMedicines" rows="4" required></textarea><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal('prescriptionModal')" data-i18n="cancel">বাতিল</button><button class="btn primary" type="submit" data-i18n="savePrescription">প্রেসক্রিপশন সংরক্ষণ</button></div></form></div></div>
+<div class="modal-backdrop" id="helpModal"><div class="modal"><div class="modal-head"><h2 data-i18n="aboutProject">প্রজেক্ট সম্পর্কে</h2><button class="close" onclick="closeModal('helpModal')">×</button></div><p data-i18n="aboutText">CareConnect একটি শিক্ষামূলক Health Information System প্রোটোটাইপ। এখানে role switch করে রোগী, চিকিৎসক ও অ্যাডমিনের কাজ দেখা যায়। ডেটা এই ব্রাউজারের Local Storage-এ থাকে। এটি বাস্তব হাসপাতালের সিস্টেম নয়।</p><div class="notice">⚠️ <span data-i18n="warning">বাস্তব রোগীর নাম, ফোন, রিপোর্ট বা সংবেদনশীল তথ্য ব্যবহার করবেন না।</span></div></div></div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+<script type="module" src="firebase-integration.js"></script>
+</body></html>
