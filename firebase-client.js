@@ -85,3 +85,16 @@ export async function getMyAppointments() {
   const snap = await getDocs(q);
   return snap.docs.map(d => ({ id: d.id, ...d.data() }));
 }
+export async function getDoctors() {
+  const q = query(
+    collection(db, "doctors"),
+    where("available", "==", true)
+  );
+
+  const snap = await getDocs(q);
+
+  return snap.docs.map(doc => ({
+    id: doc.id,
+    ...doc.data()
+  }));
+}
