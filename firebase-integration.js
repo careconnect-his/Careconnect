@@ -1,7 +1,4 @@
-import {
-  registerAccount, loginAccount, logoutAccount, watchAuth,
-  createAppointment, getMyAppointments, getCurrentProfile, getApprovedDoctors
-} from "./firebase-client.js";
+import { registerAccount, loginAccount, logoutAccount, watchAuth, createAppointment, getMyAppointments, getCurrentProfile, getDoctors } from "./firebase-client.js";
 
 const $ = (id) => document.getElementById(id);
 const bn = () => window.ccIsBangla ? window.ccIsBangla() : true;
@@ -54,6 +51,29 @@ async function loadAppointments() {
     window.ccSetAppointments?.(mapped);
   } catch (err) { console.error("Could not load appointments", err); }
 }
+async function loadDoctors() {
+  const select = $("formDoctor");
+  if (!select) return;
+
+  try {
+    const doctors = await getDoctors();
+
+    select.innerHTML = '<option value="">চিকিৎসক নির্বাচন করুন</option>';
+
+    doctors.forEach(doctor => {
+      const option = document.createElement("option");
+      option.value = doctor.id;
+      option.textContent = doctor.name + " - " + (doctor.specialty || "");
+      select.appendChild(option);
+    });
+
+  } catch (err) {
+    console.error("Doctor loading failed:", err);
+    select.innerHTML = '<option value="">চিকিৎসকের তালিকা লোড করা যায়নি</option>';
+  }
+}
+
+loadDoctors();
 
 function enterApp(user, profile) {
   const role = profile.role;
